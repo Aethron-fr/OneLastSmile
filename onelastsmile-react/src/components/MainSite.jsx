@@ -51,8 +51,8 @@ export default function MainSite({ isPlaying, setIsPlaying, setMood }) {
       <OneLastReply />
       <ProposeSection isPlaying={isPlaying} setIsPlaying={setIsPlaying} audioRef={audioRef} />
       <FinalChoice isPlaying={isPlaying} setIsPlaying={setIsPlaying} audioRef={audioRef} setMood={setMood} />
-      <DownloadMemory />
       <FinalLetterSequence />
+      <DownloadMemory />
       <SiteFooter />
     </div>
   )

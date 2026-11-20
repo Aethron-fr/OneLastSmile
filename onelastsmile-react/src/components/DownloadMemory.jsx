@@ -1,15 +1,18 @@
 import { memo } from 'react'
+import { useReveal } from '../hooks/useReveal'
 
 export default memo(function DownloadMemory() {
+  const ref = useReveal()
+
   return (
-    <section className="download-memory-section" style={{
+    <section ref={ref} className="download-memory-section" style={{
       padding: '60px 20px',
       textAlign: 'center',
       background: 'transparent',
       position: 'relative',
       zIndex: 10
     }}>
-      <div className="reveal" style={{
+      <div className="reveal active" style={{
         background: 'var(--glass-bg)',
         border: '1px solid var(--glass-border)',
         borderRadius: '24px',

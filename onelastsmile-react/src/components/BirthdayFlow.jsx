@@ -169,7 +169,7 @@ export default function BirthdayFlow({ onEnter, setIsPlaying }) {
               : <h2 className="bd-heading">{d.heading}</h2>
             }
             {d.text.split('\n').map((line, i) =>
-              line === '' ? <br key={i}/> : <p key={i} className="bd-text">{line}</p>
+              line === '' ? <div key={i} style={{ height: 'clamp(3px, 0.6vh, 6px)' }} /> : <p key={i} className="bd-text">{line}</p>
             )}
             <button className="bd-btn" onClick={() => n === 1 ? bdStart() : goNext(n)}>
               <span>{d.btnLabel}</span> <i className="fas fa-chevron-right"></i>

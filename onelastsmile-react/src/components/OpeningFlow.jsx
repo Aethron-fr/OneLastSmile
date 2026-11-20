@@ -229,9 +229,9 @@ export default function OpeningFlow({ onComplete, setMood }) {
           <h1
             className="bd-heading"
             style={{
-              fontSize: 'clamp(2rem, 6vw, 3.5rem)',
+              fontSize: 'clamp(1.6rem, 3.8vh, 2.8rem)',
               textShadow: '0 0 30px rgba(255,77,133,0.6), 0 0 60px rgba(255,77,133,0.3)',
-              marginBottom: '2rem',
+              marginBottom: 'clamp(8px, 1.5vh, 16px)',
             }}
           >
             {data.heading}
@@ -242,15 +242,15 @@ export default function OpeningFlow({ onComplete, setMood }) {
 
         {data.lines.map((line, i) =>
           line === '' ? (
-            <br key={i} />
+            <div key={i} style={{ height: 'clamp(3px, 0.6vh, 6px)' }} />
           ) : (
             <p
               key={i}
               className="bd-text"
               style={data.isBig ? {
-                fontSize: 'clamp(1rem, 2.5vw, 1.25rem)',
+                fontSize: 'clamp(0.9rem, 1.8vh, 1.15rem)',
                 opacity: 0.9,
-                lineHeight: 2,
+                lineHeight: 1.5,
               } : {}}
             >
               {line}
@@ -258,14 +258,14 @@ export default function OpeningFlow({ onComplete, setMood }) {
           )
         )}
 
-        <button className="bd-btn" onClick={() => goNext(data.id)} style={{ marginTop: '2rem' }}>
+        <button className="bd-btn" onClick={() => goNext(data.id)} style={{ marginTop: 'clamp(8px, 1.8vh, 18px)' }}>
           <span>{data.btnLabel}</span>
           {!data.isFinal && <i className="fas fa-chevron-right" />}
         </button>
       </div>
 
       {/* Step dots */}
-      <div id="bdDots" style={{ position: 'fixed', bottom: '32px', left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: '10px', zIndex: 10 }}>
+      <div id="bdDots" style={{ position: 'fixed', bottom: 'clamp(16px, 2.5vh, 28px)', left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: '10px', zIndex: 10 }}>
         {SCREENS.map(s => (
           <span
             key={s.id}
