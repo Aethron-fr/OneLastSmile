@@ -1,8 +1,37 @@
-import { memo } from 'react'
+import { memo, useState } from 'react'
 import { useReveal } from '../hooks/useReveal'
 
 export default memo(function DownloadMemory() {
   const ref = useReveal()
+  const [downloading, setDownloading] = useState(false)
+
+  const handleDownload = async (e) => {
+    e.preventDefault()
+    if (downloading) return
+    setDownloading(true)
+    try {
+      // Vercel cleanUrls strips .html and may 404 on .html, so try both
+      let res = await fetch('/OneLastSmile-memory.html')
+      if (!res.ok) {
+        res = await fetch('/OneLastSmile-memory')
+      }
+      if (!res.ok) throw new Error('Download failed')
+      const blob = await res.blob()
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = 'OneLastSmile-memory.html'
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+    } catch {
+      // Fallback to direct navigation
+      window.open('/OneLastSmile-memory', '_blank', 'noopener,noreferrer')
+    } finally {
+      setDownloading(false)
+    }
+  }
 
   return (
     <section ref={ref} className="download-memory-section" style={{
@@ -31,11 +60,12 @@ export default memo(function DownloadMemory() {
         <a 
           href="/OneLastSmile-memory.html" 
           download="OneLastSmile-memory.html"
+          onClick={handleDownload}
           className="btn-primary"
           style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}
         >
           <i className="fas fa-download"></i>
-          Download This Memory
+          {downloading ? 'Preparing...' : 'Download This Memory'}
         </a>
       </div>
     </section>

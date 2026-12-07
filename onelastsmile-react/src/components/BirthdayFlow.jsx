@@ -102,6 +102,7 @@ export default function BirthdayFlow({ onEnter, setIsPlaying }) {
         else { audio.volume = 0; audio.pause(); clearInterval(fadeOut) }
       }, 60)
     }
+    setIsPlaying(false)
 
     // show blackout then reveal main
     const blackout = document.getElementById('olsBlackout')

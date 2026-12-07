@@ -29,6 +29,10 @@ export default function MainSite({ isPlaying, setIsPlaying, setMood }) {
     <div id="mainSite">
       <HeartCanvas />
 
+      <audio ref={audioRef} id="mainSongAudio" loop>
+        <source src="/song.mp3" type="audio/mpeg" />
+      </audio>
+
       {/* Loader */}
       <Loader />
 

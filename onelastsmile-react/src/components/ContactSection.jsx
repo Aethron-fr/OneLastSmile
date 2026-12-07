@@ -21,7 +21,7 @@ export default function ContactSection() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (!formData.name || !formData.email || !formData.message) return
+    if (!formData.name || !formData.message) return
     setStatus('loading')
 
     const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID
@@ -36,7 +36,7 @@ export default function ContactSection() {
       message_type: 'Portfolio Contact',
       source: 'Portfolio',
       from_name: formData.name,
-      reply_to: formData.email,
+      reply_to: formData.email || 'none',
       message: formData.message,
       time: new Date().toLocaleString(),
     }).then(
