@@ -178,9 +178,9 @@ export default function FinalChoice({ isPlaying, setIsPlaying, audioRef, setMood
       {fadeActive && (
         <div className="fade-out-screen active" id="fadeOutScreen">
           <div className="fade-out-text" id="fadeOutText">
-            <FadeText delay={4500} text="If this story doesn't belong in your life,\nI'll let it fade quietly." />
-            <FadeText delay={7500} text="Not because it didn't matter,\nbut because loving you\nwas never about forcing you to stay." />
-            <FadeText delay={11000} text="Some stories don't last forever,\nbut they still remain real." />
+            <FadeText delay={4500} text={"If this story doesn't belong in your life,\nI'll let it fade quietly."} />
+            <FadeText delay={7500} text={"Not because it didn't matter,\nbut because loving you\nwas never about forcing you to stay."} />
+            <FadeText delay={11000} text={"Some stories don't last forever,\nbut they still remain real."} />
           </div>
         </div>
       )}

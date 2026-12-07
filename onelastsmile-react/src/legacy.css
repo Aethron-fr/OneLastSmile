@@ -1884,17 +1884,19 @@ html, body, * {
 .final-sequence-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: #0f0514;
+  background-color: #0a030f;
+  background-image: none;
   z-index: 10000;
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: background 3s ease;
+  transition: background-color 2.5s ease;
   overflow: hidden;
 }
 
 .final-sequence-overlay.fully-black {
-  background: #000;
+  background-color: #000;
+  background-image: none;
 }
 
 .sequence-grain {
@@ -1906,17 +1908,20 @@ html, body, * {
   z-index: 1;
 }
 
-/* Background Effects */
+/* Background Effects — always keep opaque background-color so page underneath never bleeds through */
 .final-sequence-overlay.moon-glow {
-  background: radial-gradient(circle at 50% 20%, #1a1525 0%, #0f0514 60%);
+  background-color: #0a030f;
+  background-image: radial-gradient(circle at 50% 20%, #1a1525 0%, #0a030f 65%);
 }
 
 .final-sequence-overlay.crimson-glow {
-  background: radial-gradient(circle at 50% 80%, rgba(30, 5, 10, 0.4) 0%, #0f0514 50%);
+  background-color: #0a030f;
+  background-image: radial-gradient(circle at 50% 80%, rgba(55, 8, 18, 0.85) 0%, transparent 60%);
 }
 
 .final-sequence-overlay.final-glow {
-  background: radial-gradient(circle at 50% 50%, rgba(80, 10, 30, 0.6) 0%, #0f0514 70%);
+  background-color: #0a030f;
+  background-image: radial-gradient(circle at 50% 50%, rgba(80, 10, 30, 0.72) 0%, transparent 70%);
 }
 
 .final-sequence-overlay.final-glow .sequence-text {
