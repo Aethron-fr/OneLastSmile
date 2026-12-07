@@ -26,12 +26,13 @@ export default function DualCursor() {
 
     // ── Heart Trail ──────────────────────────────────────
     const HEARTS   = ['♥', '✦', '·', '✧', '♡']
-    const MAX_TRAIL = 18
-    let lastTrailX = -999, lastTrailY = -999
+    const MAX_TRAIL = 12
+    let lastTrailX = -999, lastTrailY = -999, lastTrailTs = 0
 
     function spawnHeart(x, y) {
-      if (Math.hypot(x - lastTrailX, y - lastTrailY) < 22) return
-      lastTrailX = x; lastTrailY = y
+      const now = performance.now()
+      if (now - lastTrailTs < 45 || Math.hypot(x - lastTrailX, y - lastTrailY) < 28) return
+      lastTrailX = x; lastTrailY = y; lastTrailTs = now
 
       const el = document.createElement('span')
       el.className = 'cursor-trail-heart'
@@ -57,13 +58,33 @@ export default function DualCursor() {
       setTimeout(() => { el.remove(); trailRef.current = trailRef.current.filter(e => e !== el) }, 900)
     }
 
+    // Magnetic effect + pointer tracking in one passive listener
+    let magEl = null
     const onMove = e => {
       mx = e.clientX; my = e.clientY
       if (!cursorVisible) {
         cursorVisible = true
         ring.style.opacity = '1'; dot.style.opacity = '1'
       }
-      spawnHeart(e.clientX, e.clientY)
+      spawnHeart(mx, my)
+
+      const el = e.target?.closest?.('.bd-btn')
+      if (el) {
+        if (magEl !== el) {
+          if (magEl) { magEl.style.transition = 'transform 0.4s ease'; magEl.style.transform = '' }
+          magEl = el
+        }
+        const r = el.getBoundingClientRect()
+        const fx = (mx - r.left - r.width  * 0.5) * 0.10
+        const fy = (my - r.top  - r.height * 0.5) * 0.10
+        el.style.transition = 'transform 0.15s ease'
+        el.style.transform  = `translate3d(${fx.toFixed(1)}px,${fy.toFixed(1)}px,0)`
+      } else if (magEl) {
+        magEl.style.transition = 'transform 0.4s ease'
+        magEl.style.transform  = 'translate3d(0,0,0)'
+        const _el = magEl; magEl = null
+        setTimeout(() => { _el.style.transform = ''; _el.style.transition = '' }, 420)
+      }
     }
 
     const onLeave = () => { cursorVisible = false; ring.style.opacity = '0'; dot.style.opacity = '0' }
@@ -81,30 +102,7 @@ export default function DualCursor() {
       }
     }
 
-    // Magnetic effect
-    let magEl = null
-    const onMagMove = e => {
-      const el = e.target?.closest?.('.bd-btn')
-      if (el) {
-        if (magEl !== el) {
-          if (magEl) { magEl.style.transition = 'transform 0.4s ease'; magEl.style.transform = '' }
-          magEl = el
-        }
-        const r = el.getBoundingClientRect()
-        const fx = (e.clientX - r.left - r.width  * 0.5) * 0.10
-        const fy = (e.clientY - r.top  - r.height * 0.5) * 0.10
-        el.style.transition = 'transform 0.15s ease'
-        el.style.transform  = `translate(${fx}px,${fy}px)`
-      } else if (magEl) {
-        magEl.style.transition = 'transform 0.4s ease'
-        magEl.style.transform  = 'translate(0,0)'
-        const _el = magEl; magEl = null
-        setTimeout(() => { _el.style.transform = ''; _el.style.transition = '' }, 420)
-      }
-    }
-
     document.addEventListener('mousemove',  onMove,    { passive: true })
-    document.addEventListener('mousemove',  onMagMove, { passive: true })
     document.addEventListener('mouseleave', onLeave)
     document.addEventListener('mouseenter', onEnter)
     document.addEventListener('mouseover',  onOver,    { passive: true })
@@ -112,9 +110,14 @@ export default function DualCursor() {
 
     let rafId
     function animate(ts) {
-      const dt = lastTs ? Math.min(ts - lastTs, 50) : 16.67
+      if (document.hidden) {
+        lastTs = 0
+        rafId = requestAnimationFrame(animate)
+        return
+      }
+      const dt = lastTs ? Math.min(ts - lastTs, 50) : 16.667
       lastTs = ts
-      const norm   = dt * 0.06
+      const norm   = dt / 16.667
       const ringF  = 1 - Math.pow(RING_BASE,  norm)
       const dotF   = 1 - Math.pow(DOT_BASE,   norm)
       const scaleF = 1 - Math.pow(SCALE_BASE, norm)
@@ -126,8 +129,8 @@ export default function DualCursor() {
       const targetScale = (isHovering ? 1.65 : 1.0) * beat
       ringScale        += (targetScale - ringScale) * scaleF
 
-      ring.style.transform = `translate3d(${rx|0}px,${ry|0}px,0)translate(-50%,-50%)scale(${ringScale})`
-      dot.style.transform  = `translate3d(${dx|0}px,${dy|0}px,0)translate(-50%,-50%)${isHovering?'scale(1.35)':''}`
+      ring.style.transform = `translate3d(${rx.toFixed(2)}px,${ry.toFixed(2)}px,0)translate(-50%,-50%)scale(${ringScale.toFixed(3)})`
+      dot.style.transform  = `translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0)translate(-50%,-50%)${isHovering?'scale(1.35)':''}`
 
       rafId = requestAnimationFrame(animate)
     }
@@ -136,7 +139,6 @@ export default function DualCursor() {
     return () => {
       cancelAnimationFrame(rafId)
       document.removeEventListener('mousemove',  onMove)
-      document.removeEventListener('mousemove',  onMagMove)
       document.removeEventListener('mouseleave', onLeave)
       document.removeEventListener('mouseenter', onEnter)
       document.removeEventListener('mouseover',  onOver)

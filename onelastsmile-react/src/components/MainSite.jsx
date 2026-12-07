@@ -17,7 +17,6 @@ import OneLastReply from './OneLastReply'
 import ProposeSection from './ProposeSection'
 import FinalChoice from './FinalChoice'
 import FinalLetterSequence from './FinalLetterSequence'
-import ContactSection from './ContactSection'
 import SiteFooter from './SiteFooter'
 import HeartCanvas from './HeartCanvas'
 import DownloadMemory from './DownloadMemory'
@@ -47,7 +46,6 @@ export default function MainSite({ isPlaying, setIsPlaying, setMood }) {
       <HeartsDivider />
       <Timeline />
       <MusicSection audioRef={audioRef} isPlaying={isPlaying} setIsPlaying={setIsPlaying} />
-      <ContactSection />
       <StorySection />
       <MemoryArchive />
       <ThingsINeverSaid />

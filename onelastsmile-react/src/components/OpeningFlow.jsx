@@ -157,7 +157,8 @@ export default function OpeningFlow({ onComplete, setMood }) {
     window.addEventListener('resize', resize, { passive: true })
 
     const colors = ['255,77,133', '162,57,202', '255,179,198', '255,255,255']
-    const particles = Array.from({ length: 60 }, () => ({
+    const count = window.innerWidth < 768 ? 28 : 48
+    const particles = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
       size: Math.random() * 2.2 + 0.5,
@@ -168,21 +169,32 @@ export default function OpeningFlow({ onComplete, setMood }) {
       twinkle: Math.random() * 0.018 + 0.008,
     }))
 
-    let rafId
-    const animate = () => {
+    let rafId = null
+    let lastTs = 0
+    const animate = (ts) => {
+      if (document.hidden) {
+        lastTs = 0
+        rafId = requestAnimationFrame(animate)
+        return
+      }
+      const dt = lastTs ? Math.min(ts - lastTs, 50) : 16.667
+      lastTs = ts
+      const norm = dt / 16.667
+
       ctx.clearRect(0, 0, canvas.width, canvas.height)
-      particles.forEach(p => {
-        p.phase += p.twinkle
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i]
+        p.phase += p.twinkle * norm
         const alpha = p.opacity * (0.5 + 0.5 * Math.sin(p.phase))
         ctx.fillStyle = `rgba(${p.color},${alpha})`
         ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill()
-        p.y -= p.speed; p.x += Math.sin(p.y * 0.009) * 0.25
+        p.y -= p.speed * norm; p.x += Math.sin(p.y * 0.009) * 0.25 * norm
         if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width }
-      })
+      }
       rafId = requestAnimationFrame(animate)
     }
-    animate()
-    return () => { cancelAnimationFrame(rafId); window.removeEventListener('resize', resize) }
+    rafId = requestAnimationFrame(animate)
+    return () => { if (rafId) cancelAnimationFrame(rafId); window.removeEventListener('resize', resize) }
   }, [])
 
   /* ── set mood when screen changes ── */

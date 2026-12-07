@@ -7,12 +7,14 @@
 
 /* ── Canvas elements → GPU layer ── */
 #heartCanvas,
-#bdCanvas {
+#bdCanvas,
+#openingFlow canvas {
   position: fixed;
   top: 0; left: 0;
   width: 100%; height: 100%;
   pointer-events: none;
-  will-change: contents;
+  contain: layout style paint;
+  will-change: transform;
   transform: translateZ(0);
   backface-visibility: hidden;
 }
@@ -27,11 +29,31 @@
 .timeline-section,
 .music-section,
 .story-section,
+.memory-archive,
 .confession-section,
+.one-last-reply,
 .propose-section,
 .final-choice-section,
+.download-memory-section,
 footer.footer {
   contain: layout style;
+}
+
+/* ── Keep buttons & cards on compositor for 60fps hover/scroll ── */
+.btn-primary,
+.btn-secondary,
+.reason-card,
+.timeline-content,
+.bd-btn,
+.propose-nav,
+.nav-link {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.cursor-trail-heart {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
 }
 
 /* ── Reveal animation: compositor-only (opacity + transform) ── */
