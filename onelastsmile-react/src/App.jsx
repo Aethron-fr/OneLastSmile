@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './legacy.css'
 import './perf.css'
 import DualCursor from './components/DualCursor'
@@ -72,6 +72,32 @@ export default function App() {
 
   // Mood music hook (Part 2)
   const { setMood, setMuted } = useMoodMusic()
+
+  // Disable right-click context menu & common inspect/view-source shortcuts
+  useEffect(() => {
+    const preventContextMenu = (e) => e.preventDefault()
+    const preventInspectKeys = (e) => {
+      const key = e.key?.toUpperCase()
+      const isInspectShortcut =
+        e.key === 'F12' ||
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && (key === 'I' || key === 'J' || key === 'C')) ||
+        ((e.ctrlKey || e.metaKey) && !e.shiftKey && (key === 'U' || key === 'S'))
+      if (isInspectShortcut) {
+        e.preventDefault()
+      }
+    }
+    const preventDrag = (e) => {
+      if (e.target?.tagName === 'IMG') e.preventDefault()
+    }
+    document.addEventListener('contextmenu', preventContextMenu)
+    document.addEventListener('keydown', preventInspectKeys)
+    document.addEventListener('dragstart', preventDrag)
+    return () => {
+      document.removeEventListener('contextmenu', preventContextMenu)
+      document.removeEventListener('keydown', preventInspectKeys)
+      document.removeEventListener('dragstart', preventDrag)
+    }
+  }, [])
 
   // If faded, render immediately — no site init, no audio preload, nothing
   if (phase === 'faded') {
